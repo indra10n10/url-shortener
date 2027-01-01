@@ -1,6 +1,9 @@
 
 package com.urlshortener.service;
 
+import com.urlshortener.exception.DuplicateResourceException;
+import com.urlshortener.exception.InvalidCredentialsException;
+
 import com.urlshortener.dto.RegisterRequest;
 import com.urlshortener.dto.RegisterResponse;
 import com.urlshortener.dto.LoginRequest;
@@ -35,13 +38,13 @@ public class AuthService {
     public RegisterResponse register(RegisterRequest request) {
 
         if (userRepository.existsByUsername(request.getUsername())) {
-            throw new IllegalArgumentException(
+            throw new DuplicateResourceException(
                     "Username is already taken"
             );
         }
 
         if (userRepository.existsByEmail(request.getEmail())) {
-            throw new IllegalArgumentException(
+            throw new DuplicateResourceException(
                     "Email is already registered"
             );
         }
@@ -73,7 +76,7 @@ public class AuthService {
         User user = userRepository
                 .findByUsername(request.getUsername())
                 .orElseThrow(() ->
-                        new IllegalArgumentException(
+                        new InvalidCredentialsException(
                                 "Invalid username or password"
                         )
                 );
@@ -85,7 +88,7 @@ public class AuthService {
                 );
 
         if (!passwordMatches) {
-            throw new IllegalArgumentException(
+            throw new InvalidCredentialsException(
                     "Invalid username or password"
             );
         }
