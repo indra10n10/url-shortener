@@ -43,7 +43,6 @@ src/
 │   │   ├── service/
 │   │   └── util/
 │   └── resources/
-│       └── application.properties/
 └── test/
     └── java/com/urlshortener/
 ```
